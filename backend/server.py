@@ -192,7 +192,7 @@ async def get_courses(
     sort_order = -1 if sort_by in ["rating", "students_count"] else 1
     sort_field = sort_by if sort_by else "rating"
     
-    cursor = db.courses.find(filter_query).sort(sort_field, sort_order).skip(skip).limit(limit)
+    cursor = db.courses.find(filter_query, {"_id": 0}).sort(sort_field, sort_order).skip(skip).limit(limit)
     courses = await cursor.to_list(length=limit)
     
     total_count = await db.courses.count_documents(filter_query)
