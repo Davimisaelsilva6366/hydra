@@ -258,7 +258,7 @@ async def create_goal(goal_data: dict):
 @app.get("/api/goals")
 async def get_goals(user_id: str = "anonymous"):
     """Get user goals"""
-    goals = await db.goals.find({"user_id": user_id}).to_list(100)
+    goals = await db.goals.find({"user_id": user_id}, {"_id": 0}).to_list(100)
     return {"goals": goals}
 
 # Certificate generation and download
