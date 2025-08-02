@@ -206,7 +206,7 @@ async def get_courses(
 @app.get("/api/courses/{course_id}")
 async def get_course(course_id: str):
     """Get single course details"""
-    course = await db.courses.find_one({"id": course_id})
+    course = await db.courses.find_one({"id": course_id}, {"_id": 0})
     if not course:
         raise HTTPException(status_code=404, detail="Course not found")
     return course
