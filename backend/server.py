@@ -351,7 +351,7 @@ async def generate_certificate(cert_data: dict):
 @app.get("/api/certificates/{certificate_id}/download")
 async def download_certificate(certificate_id: str):
     """Download certificate PDF"""
-    certificate = await db.certificates.find_one({"id": certificate_id})
+    certificate = await db.certificates.find_one({"id": certificate_id}, {"_id": 0})
     if not certificate:
         raise HTTPException(status_code=404, detail="Certificate not found")
     
@@ -371,7 +371,7 @@ async def download_certificate(certificate_id: str):
 @app.get("/api/certificates")
 async def get_certificates(user_id: str = "anonymous"):
     """Get user certificates"""
-    certificates = await db.certificates.find({"user_id": user_id}).to_list(100)
+    certificates = await db.certificates.find({"user_id": user_id}, {"_id": 0}).to_list(100)
     return {"certificates": certificates}
 
 if __name__ == "__main__":
