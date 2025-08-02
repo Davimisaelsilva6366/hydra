@@ -514,7 +514,7 @@ function App() {
                       <SelectValue placeholder={t.allDifficulties} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">{t.allDifficulties}</SelectItem>
+                      <SelectItem value="all">{t.allDifficulties}</SelectItem>
                       <SelectItem value="easy">{t.easy}</SelectItem>
                       <SelectItem value="difficult">{t.difficult}</SelectItem>
                       <SelectItem value="hard">{t.hard}</SelectItem>
