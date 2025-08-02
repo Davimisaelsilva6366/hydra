@@ -288,8 +288,8 @@ function App() {
         sort_by: sortBy
       });
       
-      if (selectedCategory) params.append('category', selectedCategory);
-      if (selectedDifficulty) params.append('difficulty', selectedDifficulty);
+      if (selectedCategory && selectedCategory !== 'all') params.append('category', selectedCategory);
+      if (selectedDifficulty && selectedDifficulty !== 'all') params.append('difficulty', selectedDifficulty);
       if (searchTerm) params.append('search', searchTerm);
       
       const response = await fetch(`${BACKEND_URL}/api/courses?${params}`);
