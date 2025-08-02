@@ -455,10 +455,10 @@ function App() {
       <section className="stats-section">
         <div className="container mx-auto px-4">
           <div className="stats-grid">
-            <StatsCounter value={stats.total_courses} label={t.totalCourses} />
-            <StatsCounter value={stats.total_students} label={t.students} />
-            <StatsCounter value={stats.categories} label={t.categories} />
-            <StatsCounter value={stats.languages} label={t.languages} />
+            <StatsCounter value={stats.total_courses || 0} label={t.totalCourses} />
+            <StatsCounter value={stats.total_students || 0} label={t.students} />
+            <StatsCounter value={stats.categories || 0} label={t.categories} />
+            <StatsCounter value={stats.languages || 0} label={t.languages} />
           </div>
         </div>
       </section>
