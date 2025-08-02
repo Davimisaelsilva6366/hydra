@@ -153,7 +153,9 @@ const StatsCounter = ({ value, label }) => {
   const [count, setCount] = useState(0);
   
   useEffect(() => {
-    const target = parseInt(value.toString().replace(/[^0-9]/g, ''));
+    if (!value) return;
+    
+    const target = parseInt(value.toString().replace(/[^0-9]/g, '')) || 0;
     const increment = target / 100;
     const timer = setInterval(() => {
       setCount(prev => {
