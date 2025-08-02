@@ -541,7 +541,7 @@ function App() {
                   <div className="loading-spinner" />
                   <p>Loading courses...</p>
                 </div>
-              ) : (
+              ) : courses && courses.length > 0 ? (
                 <>
                   <div className="courses-grid">
                     {courses.map(course => (
@@ -576,6 +576,10 @@ function App() {
                     </Button>
                   </div>
                 </>
+              ) : (
+                <div className="loading-container">
+                  <p>No courses found. Try different filters.</p>
+                </div>
               )}
             </TabsContent>
 
